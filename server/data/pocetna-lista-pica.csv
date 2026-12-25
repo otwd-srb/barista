@@ -1,0 +1,101 @@
+﻿Šifra;Naziv;Jedinica mere;Količina;Barkod;Grupa
+1001;Coca-Cola 0,25 l;kom;0;;Sokovi
+1002;Coca-Cola 0,33 l;kom;0;;Sokovi
+1003;Coca-Cola Zero 0,25 l;kom;0;;Sokovi
+1004;Coca-Cola Zero 0,33 l;kom;0;;Sokovi
+1005;Fanta 0,25 l;kom;0;;Sokovi
+1006;Sprite 0,25 l;kom;0;;Sokovi
+1007;Schweppes Bitter Lemon 0,25 l;kom;0;;Sokovi
+1008;Schweppes Tonic 0,25 l;kom;0;;Sokovi
+1009;Schweppes Tangerine 0,25 l;kom;0;;Sokovi
+1010;Pepsi 0,25 l;kom;0;;Sokovi
+1011;Cockta 0,25 l;kom;0;;Sokovi
+1012;Orangina 0,25 l;kom;0;;Sokovi
+1013;Ledeni čaj breskva 0,33 l;kom;0;;Sokovi
+1014;Ledeni čaj limun 0,33 l;kom;0;;Sokovi
+1015;Sok jabuka 0,2 l;kom;0;;Sokovi
+1016;Sok narandža 0,2 l;kom;0;;Sokovi
+1017;Sok breskva 0,2 l;kom;0;;Sokovi
+1018;Sok jagoda 0,2 l;kom;0;;Sokovi
+1019;Sok borovnica 0,2 l;kom;0;;Sokovi
+1020;Sok paradajz 0,2 l;kom;0;;Sokovi
+1101;Red Bull 0,25 l;kom;0;;Energetska pića
+1102;Guarana 0,25 l;kom;0;;Energetska pića
+1103;Monster 0,5 l;kom;0;;Energetska pića
+1201;Knjaz Miloš gazirana 0,25 l;kom;0;;Voda
+1202;Knjaz Miloš gazirana 0,75 l;kom;0;;Voda
+1203;Rosa negazirana 0,33 l;kom;0;;Voda
+1204;Rosa negazirana 0,75 l;kom;0;;Voda
+1205;Voda Voda 0,33 l;kom;0;;Voda
+1301;Jelen 0,33 l;kom;0;;Pivo
+1302;Jelen 0,5 l;kom;0;;Pivo
+1303;Lav 0,33 l;kom;0;;Pivo
+1304;Lav 0,5 l;kom;0;;Pivo
+1305;Zaječarsko 0,33 l;kom;0;;Pivo
+1306;Zaječarsko 0,5 l;kom;0;;Pivo
+1307;Nikšićko 0,33 l;kom;0;;Pivo
+1308;Nikšićko 0,5 l;kom;0;;Pivo
+1309;Heineken 0,25 l;kom;0;;Pivo
+1310;Heineken 0,33 l;kom;0;;Pivo
+1311;Tuborg 0,33 l;kom;0;;Pivo
+1312;Carlsberg 0,33 l;kom;0;;Pivo
+1313;Stella Artois 0,33 l;kom;0;;Pivo
+1314;Staropramen 0,33 l;kom;0;;Pivo
+1315;Beck's 0,33 l;kom;0;;Pivo
+1316;Corona 0,355 l;kom;0;;Pivo
+1317;Amstel 0,33 l;kom;0;;Pivo
+1318;Budweiser 0,33 l;kom;0;;Pivo
+1319;Guinness 0,33 l;kom;0;;Pivo
+1320;Bezalkoholno pivo 0,33 l;kom;0;;Pivo
+1321;Radler limun 0,33 l;kom;0;;Pivo
+1322;Somersby jabuka 0,33 l;kom;0;;Pivo
+1401;Jack Daniel's 0,7 l;kom;0;;Viski
+1402;Jack Daniel's Honey 0,7 l;kom;0;;Viski
+1403;Johnnie Walker Red Label 0,7 l;kom;0;;Viski
+1404;Johnnie Walker Black Label 0,7 l;kom;0;;Viski
+1405;Jameson 0,7 l;kom;0;;Viski
+1406;Chivas Regal 12 0,7 l;kom;0;;Viski
+1407;Ballantine's 0,7 l;kom;0;;Viski
+1408;Jim Beam 0,7 l;kom;0;;Viski
+1409;Tullamore Dew 0,7 l;kom;0;;Viski
+1410;Four Roses 0,7 l;kom;0;;Viski
+1501;Absolut 0,7 l;kom;0;;Votka, džin, rum i tekila
+1502;Smirnoff 0,7 l;kom;0;;Votka, džin, rum i tekila
+1503;Finlandia 0,7 l;kom;0;;Votka, džin, rum i tekila
+1504;Grey Goose 0,7 l;kom;0;;Votka, džin, rum i tekila
+1505;Gordon's 0,7 l;kom;0;;Votka, džin, rum i tekila
+1506;Beefeater 0,7 l;kom;0;;Votka, džin, rum i tekila
+1507;Bombay Sapphire 0,7 l;kom;0;;Votka, džin, rum i tekila
+1508;Hendrick's 0,7 l;kom;0;;Votka, džin, rum i tekila
+1509;Bacardi Carta Blanca 0,7 l;kom;0;;Votka, džin, rum i tekila
+1510;Havana Club 3 0,7 l;kom;0;;Votka, džin, rum i tekila
+1511;Captain Morgan 0,7 l;kom;0;;Votka, džin, rum i tekila
+1512;Jose Cuervo Silver 0,7 l;kom;0;;Votka, džin, rum i tekila
+1513;Olmeca Blanco 0,7 l;kom;0;;Votka, džin, rum i tekila
+1601;Jägermeister 0,7 l;kom;0;;Likeri, vermut i konjak
+1602;Gorki List 1 l;kom;0;;Likeri, vermut i konjak
+1603;Pelinkovac 1 l;kom;0;;Likeri, vermut i konjak
+1604;Aperol 0,7 l;kom;0;;Likeri, vermut i konjak
+1605;Campari 0,7 l;kom;0;;Likeri, vermut i konjak
+1606;Martini Bianco 1 l;kom;0;;Likeri, vermut i konjak
+1607;Martini Extra Dry 1 l;kom;0;;Likeri, vermut i konjak
+1608;Baileys 0,7 l;kom;0;;Likeri, vermut i konjak
+1609;Cointreau 0,7 l;kom;0;;Likeri, vermut i konjak
+1610;Kahlúa 0,7 l;kom;0;;Likeri, vermut i konjak
+1611;Vinjak 1 l;kom;0;;Likeri, vermut i konjak
+1612;Hennessy VS 0,7 l;kom;0;;Likeri, vermut i konjak
+1613;Stomaklija 1 l;kom;0;;Likeri, vermut i konjak
+1701;Šljivovica 0,7 l;kom;0;;Rakija
+1702;Dunjevača 0,7 l;kom;0;;Rakija
+1703;Kajsijevača 0,7 l;kom;0;;Rakija
+1704;Viljamovka 0,7 l;kom;0;;Rakija
+1705;Lozovača 0,7 l;kom;0;;Rakija
+1706;Medovača 0,7 l;kom;0;;Rakija
+1801;Belo vino 0,187 l;kom;0;;Vino
+1802;Belo vino 0,75 l;kom;0;;Vino
+1803;Crno vino 0,187 l;kom;0;;Vino
+1804;Crno vino 0,75 l;kom;0;;Vino
+1805;Roze vino 0,187 l;kom;0;;Vino
+1806;Roze vino 0,75 l;kom;0;;Vino
+1807;Penušavo vino 0,75 l;kom;0;;Vino
+1808;Prosecco 0,75 l;kom;0;;Vino
