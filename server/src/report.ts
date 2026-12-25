@@ -8,7 +8,7 @@ type D = Awaited<ReturnType<typeof detail>>;
 const fonts = dirname(createRequire(import.meta.url).resolve('dejavu-fonts-ttf/package.json')) + '/ttf/';
 const day = (d: Date) => { const p = Object.fromEntries(new Intl.DateTimeFormat('en', { timeZone: 'Europe/Belgrade', day: 'numeric', month: 'numeric', year: 'numeric' }).formatToParts(d).map(x => [x.type, x.value])); return `${p.day}.${p.month}.${p.year}.`; };
 const num = (n: number) => String(n).replace('.', ',');
-const lines = (d: D) => { const items = new Map(d.items.map(i => [i.id, i])); return d.locations.map(l => ({ l, rows: d.entries.filter(e => e.locId === l.id).map(e => ({ e, i: items.get(e.articleId)! })).sort((a, b) => a.i.name.localeCompare(b.i.name, 'sr')) })); };
+const lines = (d: D) => { const items = new Map(d.items.map(i => [i.id, i])); return d.locations.map(l => ({ l, rows: d.entries.filter(e => e.locId === l.id).map(e => ({ e, i: items.get(e.articleId)! })).sort((a, b) => a.i.name.localeCompare(b.i.name, 'sr', { numeric: true })) })); };
 
 export function toCsv(d: D) {
   const out = [['Šifra', 'Barkod', 'Naziv', 'Jedinica mere', 'Količina', 'Datum', 'Lokal', 'Lokacija', 'Popisivač']];
@@ -19,7 +19,7 @@ export function toCsv(d: D) {
 export function toPdf(d: D, company: string): Promise<Buffer> {
   const doc = new PDFDocument({ size: 'A4', margin: 42, bufferPages: true, info: { Title: d.name } }), chunks: Buffer[] = [];
   doc.registerFont('n', fonts + 'DejaVuSans.ttf').registerFont('b', fonts + 'DejaVuSans-Bold.ttf');
-  const X = 42, W = doc.page.width - 84, cols = [70, 78, 208, 42, W - 398], bottom = doc.page.height - 60;
+  const X = 42, W = doc.page.width - 84, cols = [64, 98, 212, 42, W - 416], bottom = doc.page.height - 60;
   const counted = new Set(d.entries.map(e => e.articleId)).size;
   let y = 42;
   doc.font('b').fontSize(17).text(d.name, X, y, { width: W * .62 });
@@ -33,7 +33,7 @@ export function toPdf(d: D, company: string): Promise<Buffer> {
   const row = (c: string[], o: { bold?: boolean; fill?: string } = {}) => {
     doc.font(o.bold ? 'b' : 'n').fontSize(8.5);
     const one = c.length === 1, h = Math.max(...c.map((t, i) => doc.heightOfString(t || ' ', { width: (one ? W : cols[i]) - 8 }))) + 7;
-    if (y + h > bottom) { doc.addPage(); y = 42; if (!one || o.fill === '#eeeeee') head(); doc.font(o.bold ? 'b' : 'n').fontSize(8.5); }
+    if (y + h + (o.fill ? 24 : 0) > bottom) { doc.addPage(); y = 42; if (!one || o.fill) head(); doc.font(o.bold ? 'b' : 'n').fontSize(8.5); }
     if (o.fill) doc.rect(X, y, W, h).fill(o.fill).fillColor('#000');
     let x = X;
     c.forEach((t, i) => { const w = one ? W : cols[i]; doc.text(t, x + 4, y + 4, { width: w - 8, align: i === 4 ? 'right' : 'left' }); doc.rect(x, y, w, h).lineWidth(.5).stroke('#888'); x += w; });

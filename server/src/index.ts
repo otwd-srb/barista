@@ -4,7 +4,7 @@ import { migrate } from './migrate.js';
 import { createApp } from './app.js';
 import { audit, hashPassword, uid } from './core.js';
 
-if (!config.db) { console.error('Nedostaje DATABASE_URL.'); process.exit(1); }
+if (!config.db) { console.error('Nedostaju podaci za bazu: DB_NAME, DB_USER i DB_PASSWORD (ili DATABASE_URL).'); process.exit(1); }
 if (config.prod && !config.url.startsWith('https://')) { console.error('APP_URL u produkciji mora da počinje sa https://'); process.exit(1); }
 
 try {

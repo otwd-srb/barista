@@ -13,8 +13,9 @@
     "build": "vite build web && tsc -p server --outDir dist/server",
     "start": "node app.js",
     "migrate": "node dist/server/migrate.js",
+    "paket": "npm run build && node pakuj.mjs",
     "typecheck": "tsc -p server --noEmit && tsc -p web --noEmit",
-    "test": "node --import tsx --test server/test/*.test.ts"
+    "test": "node --import tsx --test --test-force-exit server/test/*.test.ts web/test/*.test.ts"
   },
   "dependencies": {
     "dejavu-fonts-ttf": "^2.37.3",
