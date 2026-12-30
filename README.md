@@ -1,4 +1,4 @@
-# POPIS
+# Barelo
 
 Aplikacija za popis pića u ugostiteljstvu: Kompanija → Lokal → Lokacija → Artikal. Radi na telefonu i računaru, a popisivanje i bez interneta.
 
@@ -14,5 +14,5 @@ npm run dev               # server, port 3000
 npm run dev:web           # web, port 5173
 npm run typecheck
 npm test                  # traži praznu bazu, TEST_DATABASE_URL čije ime se završava na _test; testovi je brišu
-npm run paket             # release/popis-<verzija>.zip za cPanel
+npm run paket             # release/barelo-<verzija>.zip za cPanel
 ```

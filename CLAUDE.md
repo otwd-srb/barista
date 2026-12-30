@@ -1,4 +1,5 @@
-# POPIS: rules for AI agents
+# Barelo: rules for AI agents
+- Product name is Barelo (formerly POPIS); "popis" stays as the word for a stock count. Internal ids keep the old name on purpose: renaming the `popis_sesija` cookie logs everyone out, and renaming the `popis` IndexedDB loses unsent entries on phones.
 - UI text is Serbian (Latin), short and plain. Code, API keys and JSON are English.
 - Never invent business rules. Decisions made by Nenad override documents.
 - Authorization is enforced on the server for every route; scope every query by company_id. Add a negative test (company A cannot reach company B) for every new route.

@@ -6,7 +6,7 @@ export default defineConfig({
   plugins: [react(), VitePWA({
     registerType: 'prompt', includeAssets: ['ikona.svg', 'ikona-180.png'],
     manifest: {
-      name: 'POPIS', short_name: 'POPIS', description: 'Popis pića u ugostiteljstvu', lang: 'sr-Latn', start_url: '/', scope: '/', display: 'standalone', background_color: '#5a1033', theme_color: '#5a1033',
+      name: 'Barelo', short_name: 'Barelo', description: 'Popis pića u ugostiteljstvu', lang: 'sr-Latn', start_url: '/', scope: '/', display: 'standalone', background_color: '#5a1033', theme_color: '#5a1033',
       icons: [{ src: '/ikona-192.png', sizes: '192x192', type: 'image/png' }, { src: '/ikona-512.png', sizes: '512x512', type: 'image/png' }, { src: '/ikona-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }]
     },
     workbox: { globPatterns: ['**/*.{js,css,html,svg,png,woff2}'], navigateFallback: '/index.html', navigateFallbackDenylist: [/^\/api\//], cleanupOutdatedCaches: true }

@@ -10,7 +10,7 @@ const esc = (s: string) => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;
 export async function sendMail(to: string, subject: string, text: string, link: string, button: string) {
   if (!t) return false;
   try {
-    await t.sendMail({ from: config.smtp!.from, to, subject, text: `${text}\n\n${link}`, html: `<div style="font:16px/1.5 Arial,sans-serif;color:#210812"><p style="font-size:24px;font-weight:bold;color:#5a1033">POPIS</p><p>${esc(text)}</p><p><a href="${esc(link)}" style="display:inline-block;background:#5a1033;color:#fff;padding:12px 20px;border-radius:8px;text-decoration:none">${esc(button)}</a></p></div>` });
+    await t.sendMail({ from: config.smtp!.from, to, subject, text: `${text}\n\n${link}`, html: `<div style="font:16px/1.5 Arial,sans-serif;color:#210812"><p style="font-size:24px;font-weight:bold;color:#5a1033">Barelo</p><p>${esc(text)}</p><p><a href="${esc(link)}" style="display:inline-block;background:#5a1033;color:#fff;padding:12px 20px;border-radius:8px;text-decoration:none">${esc(button)}</a></p></div>` });
     return true;
   } catch (e) { await logError('email', (e as Error).message); return false; }
 }

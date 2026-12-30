@@ -41,9 +41,9 @@ export function Strana({ n, d, foot, uz, bez, children }: { n?: string; d?: Reac
   const put = RODITELJ.find(r => pathname.startsWith(r[0]))?.[1] ?? '/' + pathname.split('/')[1], uJos = m.some(x => x[0] === put && x[3] === 1);
   const cur = (x: Stavka, tel?: boolean) => x[0] === (tel && uJos ? '/jos' : put) || (ja.role === 'WAITER' && x[0] === '/' && pathname.startsWith('/rad')) ? 'page' as const : undefined;
   const ceka = naCekanju(rad), no = odbijeni(rad).length;
-  useEffect(() => { document.title = n ? n + ', POPIS' : 'POPIS'; }, [n]);
+  useEffect(() => { document.title = n ? n + ', Barelo' : 'Barelo'; }, [n]);
   return <div id="app">
-    <nav className="side" aria-label="Glavni meni"><div className="nm"><b>POPIS</b><span>{ja.role === 'SUPER_ADMIN' ? 'Super admin' : ja.company.name}</span></div>{m.filter(x => x[3] !== 2).map(x => <Link key={x[0]} to={x[0]} aria-current={cur(x)}><Ik n={x[2]} />{x[1]}</Link>)}</nav>
+    <nav className="side" aria-label="Glavni meni"><div className="nm"><b>Barelo</b><span>{ja.role === 'SUPER_ADMIN' ? 'Super admin' : ja.company.name}</span></div>{m.filter(x => x[3] !== 2).map(x => <Link key={x[0]} to={x[0]} aria-current={cur(x)}><Ik n={x[2]} />{x[1]}</Link>)}</nav>
     <main className={'main' + (uz ? ' nar' : '')}>
       {!rad.veza && <div className="off" role="status"><Ik n="nema" />Bez interneta. {ceka ? `${ceka} ${mn(ceka, 'unos čeka', 'unosa čekaju', 'unosa čeka')} slanje.` : ja.role === 'WAITER' || pathname.startsWith('/rad') ? 'Možeš normalno da radiš.' : 'Podaci možda nisu najnoviji.'}</div>}
       {no > 0 && pathname !== '/sinhronizacija' && <Link className="off" style={{ background: 'var(--badb)', color: 'var(--bad)' }} to="/sinhronizacija"><Ik n="upoz" />{no} {mn(no, 'unos nije prihvaćen', 'unosa nisu prihvaćena', 'unosa nije prihvaćeno')}. Pogledaj</Link>}

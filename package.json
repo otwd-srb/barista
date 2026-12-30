@@ -1,8 +1,8 @@
 {
-  "name": "popis",
-  "version": "1.0.0",
+  "name": "barelo",
+  "version": "1.1.0",
   "private": true,
-  "description": "POPIS: aplikacija za popis pića u ugostiteljstvu",
+  "description": "Barelo: aplikacija za popis pića u ugostiteljstvu",
   "type": "module",
   "engines": {
     "node": ">=20"

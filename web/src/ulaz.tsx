@@ -8,7 +8,7 @@ const F = ({ on, children }: { on: () => unknown; children: ReactNode }) => <for
 
 export function Prijava({ usao }: { usao: () => Promise<void> }) {
   const [email, setE] = useState(''), [password, setP] = useState(''), f = useForma();
-  return <Okvir><div className="auth"><div className="big"><Znak /><b>POPIS</b></div>
+  return <Okvir><div className="auth"><div className="big"><Znak /><b>Barelo</b></div>
     <F on={() => f.uradi(async () => { await post('/auth/login', { email, password }); await usao(); })}><Polje l="Email" v={email} set={setE} type="email" auto="username" err={f.err.email} /><Polje l="Lozinka" v={password} set={setP} type="password" auto="current-password" err={f.err.password} /><Greska t={f.err._} /><Dugme k="p big" disabled={f.radi}>Prijavi se</Dugme></F>
     <Link className="lnk" to="/zaboravljena-lozinka">Zaboravljena lozinka</Link></div></Okvir>;
 }
@@ -23,7 +23,7 @@ const jePWA = () => matchMedia('(display-mode: standalone)').matches || (navigat
 function Instaliraj({ dalje }: { dalje: () => void }) {
   const [os, setOs] = useState<'Android' | 'iPhone'>(/iPhone|iPad|Mac/.test(navigator.userAgent) ? 'iPhone' : 'Android'), [p, setP] = useState(!!instal);
   useEffect(() => { const f = () => setP(true); addEventListener('instal', f); return () => removeEventListener('instal', f); }, []);
-  return <Okvir n="Instaliraj aplikaciju" foot={<Dugme k={p ? 'big' : 'p big'} on={dalje}>Dalje</Dugme>}><p>Postavi POPIS na početni ekran, da ga otvaraš jednim dodirom.</p><Tabovi o={['Android', 'iPhone']} v={os} on={setOs} />
+  return <Okvir n="Instaliraj aplikaciju" foot={<Dugme k={p ? 'big' : 'p big'} on={dalje}>Dalje</Dugme>}><p>Postavi Barelo na početni ekran, da ga otvaraš jednim dodirom.</p><Tabovi o={['Android', 'iPhone']} v={os} on={setOs} />
     {p && os === 'Android' ? <Dugme k="p big" i="uvoz" on={async () => { await instal.prompt(); await instal.userChoice; instal = null; setP(false); }}>Instaliraj</Dugme> : null}
     <div className="list">{(os === 'Android' ? [[p ? 'Dodirni „Instaliraj“' : 'Otvori meni u Chrome-u', p ? 'Telefon će pitati za potvrdu.' : 'Dodirni tri tačke i izaberi „Instaliraj aplikaciju“.'], ['Potvrdi instalaciju', 'Ikona se pojavljuje na početnom ekranu.']] : [['Otvori ovaj link u Safariju', 'Dodirni dugme za deljenje.'], ['Izaberi „Dodaj na početni ekran“', 'Zatim dodirni „Dodaj“.']]).map(x => <Li key={x[0]} b={x[0]} s={x[1]} />)}</div></Okvir>;
 }
@@ -47,7 +47,7 @@ export function Potvrda() {
 export function PrvaLista({ gotovo }: { gotovo: () => Promise<void> }) {
   const go = useNavigate(), idi = async (choice: string, put: string, t?: string) => { try { await post('/onboarding', { choice }); await gotovo(); go(put, { replace: true }); if (t) poruka(t); } catch (e) { poruka((e as Error).message); } };
   const [vidi, setV] = useState<{ name: string; unit: string; group: string }[] | null>(null);
-  return <Okvir n="Dobro došli u POPIS"><p>Pripremili smo listu pića, da ne kucaš sve ispočetka.</p>
+  return <Okvir n="Dobro došli u Barelo"><p>Pripremili smo listu pića, da ne kucaš sve ispočetka.</p>
     {([['Prihvati listu', 'Odmah možeš da pokreneš prvi popis.', 'ok', () => idi('ACCEPT', '/', 'Lista „Pića“ je spremna')], ['Uredi listu', 'Promeni nazive i jedinice mere.', 'lista', () => idi('ACCEPT', '/artikli')], ['Uvezi svoj CSV', 'Šifra, naziv, jedinica mere, količina, barkod.', 'uvoz', () => idi('REJECT', '/uvoz')], ['Napravi svoju listu', 'Počni od prazne liste.', 'plus', () => idi('REJECT', '/liste')]] as const).map(x => <button key={x[0]} className="op" onClick={x[3]}><Ik n={x[2]} /><span className="t"><b>{x[0]}</b><small>{x[1]}</small></span></button>)}
     {vidi ? <div className="list">{vidi.map(x => <Li key={x.name} b={x.name} s={x.group}><span className="mut">{x.unit}</span></Li>)}</div> : <button className="lnk" onClick={() => get('/onboarding').then(r => setV(r.articles), e => poruka(e.message))}>Pogledaj šta je na listi</button>}</Okvir>;
 }

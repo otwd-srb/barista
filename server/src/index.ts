@@ -20,4 +20,4 @@ try {
 } catch (e) { console.error('Pokretanje nije uspelo:', (e as Error).message); process.exit(1); }
 
 // cPanel (Passenger) prosleđuje putanju umesto broja porta.
-createApp().listen(/^\d+$/.test(config.port) ? Number(config.port) : config.port, () => console.log('POPIS radi.'));
+createApp().listen(/^\d+$/.test(config.port) ? Number(config.port) : config.port, () => console.log('Barelo radi.'));

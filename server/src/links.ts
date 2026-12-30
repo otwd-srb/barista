@@ -16,9 +16,9 @@ export async function makeLink(db: Db, userId: string, kind: Kind) {
   return `${config.url}/${PATHS[kind]}/${t}`;
 }
 const MAIL = {
-  INVITE: ['Poziv u aplikaciju POPIS', 'Pozvan si da koristiš POPIS. Link važi 7 dana.', 'Prihvati poziv'],
-  VERIFY: ['Potvrdi email za POPIS', 'Klikni na dugme da potvrdiš email adresu.', 'Potvrdi email'],
-  RESET: ['Nova lozinka za POPIS', 'Klikni na dugme da napraviš novu lozinku. Link važi 2 sata.', 'Napravi lozinku']
+  INVITE: ['Poziv u aplikaciju Barelo', 'Pozvan si da koristiš Barelo. Link važi 7 dana.', 'Prihvati poziv'],
+  VERIFY: ['Potvrdi email za Barelo', 'Klikni na dugme da potvrdiš email adresu.', 'Potvrdi email'],
+  RESET: ['Nova lozinka za Barelo', 'Klikni na dugme da napraviš novu lozinku. Link važi 2 sata.', 'Napravi lozinku']
 };
 export const mailLink = (to: string, kind: Kind, link: string) => sendMail(to, MAIL[kind][0], MAIL[kind][1], link, MAIL[kind][2]);
 
